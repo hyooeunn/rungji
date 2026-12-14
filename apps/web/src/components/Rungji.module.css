@@ -1,0 +1,71 @@
+.root {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+
+.head {
+  transform-origin: 60px 100px;
+  transition: transform 300ms var(--ease);
+}
+
+.flop {
+  transform-origin: 76px 38px;
+}
+
+/* 갸웃 */
+.thinking .head {
+  transform: rotate(-9deg);
+}
+
+/* 집중하는 동안 접힌 귀만 가끔 까딱 */
+.focus .flop {
+  animation: twitch 6s var(--ease) infinite;
+}
+
+/* 해냈을 때 한 번 폴짝 */
+.happy .head {
+  animation: hop 520ms var(--ease) 1;
+}
+
+.paw {
+  transform-origin: 99px 108px;
+  animation: wave 1.4s var(--ease) 2;
+}
+
+@keyframes twitch {
+  0%,
+  88%,
+  100% {
+    transform: rotate(0);
+  }
+  92% {
+    transform: rotate(-12deg);
+  }
+  96% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-16deg);
+  }
+  60% {
+    transform: rotate(10deg);
+  }
+}
