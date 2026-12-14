@@ -18,6 +18,7 @@ export const keys = {
   categories: '/categories',
   tasks: (from: string, to = from) => `/tasks?from=${from}&to=${to}`,
   active: '/sessions/active',
+  sessions: (date: string) => `/sessions?date=${date}`,
   stats: (date: string) => `/sessions/stats?date=${date}`,
   heatmap: (from: string, to: string) => `/sessions/heatmap?from=${from}&to=${to}`,
   summary: (from: string, to: string) => `/sessions/summary?from=${from}&to=${to}`,
@@ -29,6 +30,8 @@ export const useCategories = () => useSWR<Category[]>(keys.categories, fetcher);
 export const useTasks = (from: string, to = from) => useSWR<Task[]>(keys.tasks(from, to), fetcher);
 export const useActiveSession = () =>
   useSWR<{ session: StudySession | null }>(keys.active, fetcher, { refreshInterval: 60_000 });
+export const useDaySessions = (date: string, live = false) =>
+  useSWR<StudySession[]>(keys.sessions(date), fetcher, { refreshInterval: live ? 60_000 : 0 });
 export const useDayStats = (date: string, live = false) =>
   useSWR<DayStats>(keys.stats(date), fetcher, { refreshInterval: live ? 60_000 : 0 });
 export const useHeatmap = (from: string, to: string) => useSWR<HeatmapDay[]>(keys.heatmap(from, to), fetcher);
