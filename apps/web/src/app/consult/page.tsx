@@ -42,6 +42,8 @@ export default function ConsultPage() {
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
+      // 브라우저 저장소는 서버 렌더링 때 없어서 마운트 뒤에 읽는다
+      // oxlint-disable-next-line react/set-state-in-effect
       if (Array.isArray(saved) && saved.length) setMessages(saved);
     } catch {
       /* 저장된 대화가 없거나 읽을 수 없으면 새로 시작 */

@@ -2,7 +2,7 @@
 
 import { addDays, startOfWeek, type Task } from '@rungji/shared';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { PlanSheet, type SheetRow } from '@/components/PlanSheet';
 import { api } from '@/lib/api';
 import { shortDate } from '@/lib/date';
@@ -22,8 +22,11 @@ export default function PlanPage() {
   const [rows, setRows] = useState<SheetRow[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(0);
+  /** 저장 시점에 최신 행을 읽기 위한 참조 */
   const rowsRef = useRef(rows);
-  rowsRef.current = rows;
+  useLayoutEffect(() => {
+    rowsRef.current = rows;
+  }, [rows]);
   const timers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
   /** 고쳤지만 아직 서버에 저장하지 않은 행 */
   const dirty = useRef(new Set<string>());

@@ -110,6 +110,7 @@ export default function CalendarPage() {
               startHour={startHour}
               hourCount={hours.length}
               nowMin={d === today ? nowMin : undefined}
+              nowMs={now.getTime()}
               onToggle={toggle}
             />
           ))}
@@ -127,6 +128,7 @@ function DayColumn({
   startHour,
   hourCount,
   nowMin,
+  nowMs,
   onToggle,
 }: {
   date: string;
@@ -136,6 +138,7 @@ function DayColumn({
   startHour: number;
   hourCount: number;
   nowMin?: number;
+  nowMs: number;
   onToggle: (t: Task) => void;
 }) {
   const { data: sessions } = useDaySessions(date, isToday);
@@ -192,7 +195,7 @@ function DayColumn({
           const st = Math.max(0, (new Date(s.startedAt).getTime() - dayStart) / 60000);
           const en = Math.min(
             24 * 60,
-            ((s.endedAt ? new Date(s.endedAt).getTime() : Date.now()) - dayStart) / 60000,
+            ((s.endedAt ? new Date(s.endedAt).getTime() : nowMs) - dayStart) / 60000,
           );
           if (en <= offset) return null;
           return (

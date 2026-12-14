@@ -1,7 +1,8 @@
 'use client';
 
 import type { Category, Priority, TaskStatus } from '@rungji/shared';
-import { useEffect, useId, useState, type KeyboardEvent } from 'react';
+import { useId, useState, type KeyboardEvent } from 'react';
+import { normalizeTime } from '@/lib/time-input';
 import { categoryLookup, colorVar } from '@/lib/category';
 import { shortDate } from '@/lib/date';
 import styles from './PlanSheet.module.css';
@@ -20,7 +21,6 @@ export interface SheetRow {
 }
 
 type Field = 'date' | 'startTime' | 'category' | 'title' | 'estimatedMinutes' | 'priority';
-const FIELDS: Field[] = ['date', 'startTime', 'category', 'title', 'estimatedMinutes', 'priority'];
 
 const PRIORITY_LABEL: Record<Priority, string> = { high: '높음', medium: '보통', low: '낮음' };
 
@@ -135,6 +135,7 @@ export function PlanSheet({
                 </td>
                 <td>
                   <TimeCell
+                    key={r.startTime ?? ''}
                     value={r.startTime}
                     onCommit={(startTime) => onChange(r.key, { startTime })}
                     {...cell(i, 'startTime')}
@@ -224,28 +225,7 @@ export function PlanSheet({
   );
 }
 
-/** "19", "730", "19:5" 같은 입력을 "19:00", "07:30", "19:05"로 맞춘다. 비우면 시간 미정. */
-export function normalizeTime(raw: string): string | null | undefined {
-  const t = raw.trim();
-  if (!t) return null;
-  let h: number;
-  let m: number;
-  const colon = t.match(/^(\d{1,2}):(\d{1,2})$/);
-  if (colon) {
-    h = Number(colon[1]);
-    m = Number(colon[2]);
-  } else if (/^\d{1,4}$/.test(t)) {
-    // 7 → 07:00, 19 → 19:00, 730 → 07:30, 1930 → 19:30
-    const hLen = t.length <= 2 ? t.length : t.length - 2;
-    h = Number(t.slice(0, hLen));
-    m = Number(t.slice(hLen) || 0);
-  } else {
-    return undefined;
-  }
-  if (h > 23 || m > 59) return undefined;
-  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-}
-
+/** 시간 칸. "19", "730" 같은 빠른 입력을 받아 HH:mm으로 맞춘다. */
 function TimeCell({
   value,
   onCommit,
@@ -255,9 +235,9 @@ function TimeCell({
   onCommit: (v: string | null) => void;
   onKeyDown: (e: KeyboardEvent<HTMLElement>) => void;
 }) {
+  // 바깥 값이 바뀌면 key로 다시 마운트되므로 여기서는 처음 값만 받는다
   const [text, setText] = useState(value ?? '');
   const [invalid, setInvalid] = useState(false);
-  useEffect(() => setText(value ?? ''), [value]);
 
   const commit = () => {
     const v = normalizeTime(text);

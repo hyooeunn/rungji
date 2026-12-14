@@ -6,7 +6,8 @@ import { api } from '@/lib/api';
 import { categoryLookup } from '@/lib/category';
 import { refreshMatcher, useActiveSession, useCategories, useNow, useSWRConfig } from '@/lib/hooks';
 import { PhotoUpload } from './PhotoUpload';
-import { Rungji, RUNGJI_LINES, type RungjiMood } from './Rungji';
+import { Rungji } from './Rungji';
+import { RUNGJI_LINES, type RungjiMood } from './rungji-lines';
 import styles from './TimerCard.module.css';
 
 export function TimerCard({ date, tasks }: { date: string; tasks: Task[] | undefined }) {

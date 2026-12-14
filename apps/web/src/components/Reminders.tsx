@@ -33,6 +33,8 @@ export function Reminders() {
   const sent = useRef(new Set<string>());
 
   useEffect(() => {
+    // 브라우저 저장소는 서버 렌더링 때 없어서 마운트 뒤에 읽는다
+    // oxlint-disable-next-line react/set-state-in-effect
     setEnabled(readEnabled());
     setPermission(typeof Notification === 'undefined' ? 'unsupported' : Notification.permission);
   }, []);
