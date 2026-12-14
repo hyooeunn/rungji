@@ -75,6 +75,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@fontsource/gowun-dodum':
+        specifier: 5.3.1
+        version: 5.3.1
       '@rungji/shared':
         specifier: workspace:*
         version: link:../../packages/shared
@@ -593,6 +596,9 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource/gowun-dodum@5.3.1':
+    resolution: {integrity: sha512-ursB5Z9JSnN1BA+FSh0zPvOdM7aFyM/J8xFD9/AneT1UojWmAF9fNAGy3JKW4034vTWxeKKL/tcV2kJeX71JXQ==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2620,6 +2626,8 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
+
+  '@fontsource/gowun-dodum@5.3.1': {}
 
   '@img/colour@1.1.0':
     optional: true
