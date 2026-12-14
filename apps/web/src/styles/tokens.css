@@ -1,0 +1,69 @@
+/*
+ * 룽지 디자인 토큰 — 따뜻한 블랙 + 누룽지 캐러멜.
+ * 색은 여기 있는 변수만 쓴다. 새 색이 필요하면 여기에 이름을 붙여 추가한다.
+ */
+:root {
+  /* 바탕 — 아궁이 앞처럼 따뜻한 검정 */
+  --bg: #16120f;
+  --surface: #201b17;
+  --raised: #2a231e;
+  --line: #352d27;
+  --line-strong: #4a3f37;
+
+  /* 글자 */
+  --text: #f3eadf; /* 쌀 */
+  --text-muted: #a3968a; /* 보리 */
+  --text-faint: #6f645b;
+
+  /* 포인트 — 누룽지 */
+  --accent: #dda066;
+  --accent-strong: #ebb47e;
+  --accent-ink: #1d140c; /* 포인트 색 위 글자 */
+  --accent-soft: rgb(221 160 102 / 0.14);
+
+  --danger: #d98579;
+  --ok: #9fb586;
+
+  /* 카테고리 — 채도 낮춘 들판 색 */
+  --cat-caramel: #dda066;
+  --cat-mugwort: #93a77c;
+  --cat-sky: #86a3bc;
+  --cat-redbean: #bd7f78;
+  --cat-butter: #d8c37e;
+  --cat-plum: #a88aa6;
+  --cat-stone: #9a928a;
+  --cat-none: #5d534b;
+
+  /* 마스코트 누룽지 — 시골 누렁이 털 색 */
+  --rj-fur: #d49b61;
+  --rj-fur-deep: #b07743;
+  --rj-cream: #f2e3cd;
+  --rj-ink: #2a1c13;
+  --rj-tongue: #e2877f;
+  --rj-blush: rgb(226 135 127 / 0.28);
+
+  /* 간격 — 4px 단위 */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+
+  /* 모서리 — 큰 판은 둥글게, 작은 조각은 덜 둥글게 */
+  --r-panel: 14px;
+  --r-control: 8px;
+  --r-chip: 6px;
+
+  /* 글자 크기 */
+  --t-xs: 12px;
+  --t-sm: 13px;
+  --t-md: 14px;
+  --t-lg: 16px;
+  --t-xl: 20px;
+  --t-2xl: 28px;
+  --t-3xl: 44px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

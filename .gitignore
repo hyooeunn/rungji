@@ -8,3 +8,4 @@ dist
 uploads
 coverage
 .DS_Store
+next-env.d.ts
