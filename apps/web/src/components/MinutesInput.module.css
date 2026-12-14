@@ -1,0 +1,30 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 var(--s3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-control);
+  background: var(--bg);
+  cursor: text;
+}
+
+.wrap:focus-within {
+  border-color: var(--accent);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  outline: none;
+  text-align: right;
+}
+
+.unit {
+  margin-left: 4px;
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+}

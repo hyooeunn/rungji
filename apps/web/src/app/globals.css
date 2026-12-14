@@ -6,6 +6,11 @@
   box-sizing: border-box;
 }
 
+html {
+  /* 달력·스크롤바 같은 브라우저 기본 조각도 어두운 테마로 */
+  color-scheme: dark;
+}
+
 html,
 body {
   margin: 0;
@@ -46,6 +51,17 @@ p {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* 숫자 칸의 위아래 화살표 버튼 숨기기 */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
 }
 
 .num {
