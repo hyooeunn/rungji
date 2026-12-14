@@ -1,10 +1,11 @@
 'use client';
 
 import type { Category, Priority, TaskStatus } from '@rungji/shared';
-import { useId, useState, type KeyboardEvent } from 'react';
-import { normalizeTime } from '@/lib/time-input';
+import { useId, type KeyboardEvent } from 'react';
 import { categoryLookup, colorVar } from '@/lib/category';
 import { shortDate } from '@/lib/date';
+import { Select } from './Select';
+import { TimeInput } from './TimeInput';
 import styles from './PlanSheet.module.css';
 
 /** 시트의 한 행. 과목은 이름으로 다뤄서, 새 이름을 쓰면 새 과목이 된다. */
@@ -134,8 +135,10 @@ export function PlanSheet({
                   </label>
                 </td>
                 <td>
-                  <TimeCell
+                  <TimeInput
                     key={r.startTime ?? ''}
+                    className={styles.cell}
+                    placeholder="미정"
                     value={r.startTime}
                     onCommit={(startTime) => onChange(r.key, { startTime })}
                     {...cell(i, 'startTime')}
@@ -188,20 +191,17 @@ export function PlanSheet({
                   </div>
                 </td>
                 <td>
-                  <select
-                    className={styles.cell}
+                  <Select
+                    variant="cell"
+                    className={styles[`prio-${r.priority}`]}
                     value={r.priority}
-                    data-priority={r.priority}
-                    onChange={(e) => onChange(r.key, { priority: e.target.value as Priority })}
-                    aria-label="중요도"
-                    {...cell(i, 'priority')}
-                  >
-                    {(Object.keys(PRIORITY_LABEL) as Priority[]).map((p) => (
-                      <option key={p} value={p}>
-                        {PRIORITY_LABEL[p]}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={(priority) => onChange(r.key, { priority })}
+                    ariaLabel="중요도"
+                    options={(Object.keys(PRIORITY_LABEL) as Priority[]).map((p) => ({
+                      value: p,
+                      label: PRIORITY_LABEL[p],
+                    }))}
+                  />
                 </td>
                 <td className={styles.center}>
                   <button
@@ -222,51 +222,5 @@ export function PlanSheet({
         {categories?.map((c) => <option key={c.id} value={c.name} />)}
       </datalist>
     </div>
-  );
-}
-
-/** 시간 칸. "19", "730" 같은 빠른 입력을 받아 HH:mm으로 맞춘다. */
-function TimeCell({
-  value,
-  onCommit,
-  ...rest
-}: {
-  value: string | null;
-  onCommit: (v: string | null) => void;
-  onKeyDown: (e: KeyboardEvent<HTMLElement>) => void;
-}) {
-  // 바깥 값이 바뀌면 key로 다시 마운트되므로 여기서는 처음 값만 받는다
-  const [text, setText] = useState(value ?? '');
-  const [invalid, setInvalid] = useState(false);
-
-  const commit = () => {
-    const v = normalizeTime(text);
-    if (v === undefined) {
-      setInvalid(true);
-      return;
-    }
-    setInvalid(false);
-    setText(v ?? '');
-    if (v !== value) onCommit(v);
-  };
-
-  return (
-    <input
-      className={`${styles.cell} num`}
-      inputMode="numeric"
-      placeholder="미정"
-      value={text}
-      data-invalid={invalid ? '' : undefined}
-      title={invalid ? '시간은 19:30처럼 적어 주세요' : undefined}
-      onChange={(e) => setText(e.target.value)}
-      onBlur={commit}
-      aria-label="시작 시각"
-      aria-invalid={invalid}
-      {...rest}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter') commit();
-        rest.onKeyDown(e);
-      }}
-    />
   );
 }

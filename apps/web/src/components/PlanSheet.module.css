@@ -67,16 +67,12 @@
   color: var(--text-faint);
 }
 
-select.cell {
-  cursor: pointer;
-}
-
-select.cell[data-priority='high'] {
+.prio-high {
   color: var(--accent);
   font-weight: 600;
 }
 
-select.cell[data-priority='low'] {
+.prio-low {
   color: var(--text-muted);
 }
 
@@ -146,10 +142,37 @@ select.cell[data-priority='low'] {
 }
 
 .check {
-  width: 16px;
-  height: 16px;
-  accent-color: var(--accent);
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 5px;
+  background: transparent;
+  vertical-align: middle;
   cursor: pointer;
+}
+
+.check::after {
+  content: '';
+  width: 5px;
+  height: 9px;
+  margin-top: -2px;
+  border: solid var(--accent-ink);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  opacity: 0;
+}
+
+.check:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.check:checked::after {
+  opacity: 1;
 }
 
 .remove {
