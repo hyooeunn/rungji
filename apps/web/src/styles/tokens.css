@@ -35,12 +35,15 @@
   --cat-none: #5d534b;
 
   /* 마스코트 누룽지 — 시골 누렁이 털 색 */
+  --rj-fur-light: #e4b47c;
   --rj-fur: #d49b61;
-  --rj-fur-deep: #b07743;
-  --rj-cream: #f2e3cd;
+  --rj-fur-edge: #bd8148;
+  --rj-fur-deep: #a96f3c;
+  --rj-cream: #f6ead8;
+  --rj-ear-inner: #eab49a;
   --rj-ink: #2a1c13;
   --rj-tongue: #e2877f;
-  --rj-blush: rgb(226 135 127 / 0.28);
+  --rj-blush: rgb(232 128 118 / 0.42);
 
   /* 간격 — 4px 단위 */
   --s1: 4px;

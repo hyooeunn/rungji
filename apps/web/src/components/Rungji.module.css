@@ -10,7 +10,7 @@
 }
 
 .flop {
-  transform-origin: 76px 38px;
+  transform-origin: 72px 34px;
 }
 
 /* 갸웃 */
@@ -29,7 +29,7 @@
 }
 
 .paw {
-  transform-origin: 99px 108px;
+  transform-origin: 96px 107px;
   animation: wave 1.4s var(--ease) 2;
 }
 
