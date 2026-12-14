@@ -1,0 +1,31 @@
+import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
+import { Shell } from '@/components/Shell';
+import './globals.css';
+
+const pretendard = localFont({
+  src: '../../node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2',
+  variable: '--font-pretendard',
+  weight: '45 920',
+  display: 'swap',
+});
+
+export const metadata: Metadata = {
+  title: '룽지 — AI 스터디 플래너',
+  description: '누룽지랑 상담해서 계획을 세우고, 공부한 만큼 하루 칸을 채워요.',
+  icons: { icon: '/icon.svg' },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#16120f',
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="ko" className={pretendard.variable}>
+      <body>
+        <Shell>{children}</Shell>
+      </body>
+    </html>
+  );
+}
