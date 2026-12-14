@@ -1,0 +1,63 @@
+.wrap {
+  min-width: 0;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.band {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s2);
+}
+
+.hour {
+  font-size: var(--t-xs);
+  color: var(--text-faint);
+}
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(36, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.cell {
+  height: 22px;
+  border-radius: 4px;
+  background: var(--raised);
+  transition: background 400ms var(--ease);
+}
+
+/* 한 시간마다 살짝 띄워서 시간 단위가 보이게 */
+.cell[data-hour-start] {
+  margin-left: 5px;
+}
+
+.cell[data-past] {
+  background: color-mix(in srgb, var(--raised) 60%, var(--bg));
+}
+
+.cell[data-now] {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media (max-width: 860px) {
+  .cell {
+    height: 16px;
+    border-radius: 3px;
+  }
+
+  .cells {
+    gap: 2px;
+  }
+
+  .cell[data-hour-start] {
+    margin-left: 3px;
+  }
+}
