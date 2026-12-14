@@ -117,7 +117,7 @@
   border-top: 1px solid var(--line);
 }
 
-.add .error-text {
+.add :global(.error-text) {
   grid-column: 1 / -1;
 }
 
