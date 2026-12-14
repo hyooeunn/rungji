@@ -1,0 +1,22 @@
+{
+  "name": "rungji",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter ./apps/* dev",
+    "dev:web": "pnpm --filter @rungji/web dev",
+    "dev:server": "pnpm --filter @rungji/server dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "db:up": "docker compose up -d db",
+    "db:migrate": "pnpm --filter @rungji/server db:migrate",
+    "db:seed": "pnpm --filter @rungji/server db:seed",
+    "lint": "oxlint"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "oxlint": "^1.94.0"
+  }
+}
