@@ -15,9 +15,7 @@
 }
 
 .title {
-  font-size: var(--t-2xl);
-  font-weight: 720;
-  letter-spacing: -0.02em;
+  font-size: 30px;
 }
 
 .weekNav {
@@ -81,6 +79,6 @@
 }
 
 .link {
-  color: var(--accent);
+  color: var(--accent-strong);
   font-weight: 600;
 }

@@ -7,9 +7,7 @@
 }
 
 .title {
-  font-size: var(--t-2xl);
-  font-weight: 720;
-  letter-spacing: -0.02em;
+  font-size: 30px;
 }
 
 .tableHead,
@@ -57,7 +55,7 @@
 }
 
 .nameCell :global(.input):focus {
-  border-color: var(--accent);
+  border-color: var(--ink);
   background: var(--bg);
 }
 

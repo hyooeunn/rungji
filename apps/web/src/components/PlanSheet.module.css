@@ -59,7 +59,7 @@
 }
 
 .cell:focus {
-  box-shadow: inset 0 0 0 1.5px var(--accent);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
   background: var(--bg);
 }
 
@@ -68,7 +68,7 @@
 }
 
 .prio-high {
-  color: var(--accent);
+  color: var(--accent-strong);
   font-weight: 600;
 }
 
@@ -103,7 +103,7 @@
 }
 
 .dateCell:focus-within {
-  box-shadow: inset 0 0 0 1.5px var(--accent);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
 }
 
 .catCell {

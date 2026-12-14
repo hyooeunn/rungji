@@ -22,8 +22,6 @@
 
 .total {
   font-size: var(--t-3xl);
-  font-weight: 720;
-  letter-spacing: -0.035em;
   line-height: 1.1;
 }
 
