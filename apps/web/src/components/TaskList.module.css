@@ -20,15 +20,16 @@
 .row[data-done] .title {
   color: var(--text-faint);
   text-decoration: line-through;
-  text-decoration-color: var(--line-strong);
+  text-decoration-color: var(--ink);
+  text-decoration-thickness: 1.5px;
 }
 
 .check {
   width: 20px;
   height: 20px;
   padding: 0;
-  border-radius: 6px;
-  border: 1.5px solid var(--line-strong);
+  border-radius: 5px 7px 6px 7px;
+  border: 2px solid var(--ink);
   background: transparent;
   cursor: pointer;
   display: grid;
@@ -48,7 +49,7 @@
 
 .check[aria-pressed='true'] {
   background: var(--accent);
-  border-color: var(--accent);
+  border-color: var(--ink);
 }
 
 .check[aria-pressed='true'] svg {
@@ -88,7 +89,7 @@
 
 .running {
   font-size: var(--t-xs);
-  color: var(--accent);
+  color: var(--accent-strong);
   font-weight: 600;
   padding: 0 var(--s2);
 }
@@ -100,7 +101,7 @@
 }
 
 .link {
-  color: var(--accent);
+  color: var(--accent-strong);
   font-weight: 600;
 }
 

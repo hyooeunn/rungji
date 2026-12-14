@@ -17,7 +17,7 @@
 
 .hour {
   font-size: var(--t-xs);
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 
 .cells {
@@ -26,11 +26,18 @@
   gap: 3px;
 }
 
+/* 빈 칸은 연필로 그린 네모, 공부한 칸은 크레용으로 칠한다 */
 .cell {
   height: 22px;
-  border-radius: 4px;
-  background: var(--raised);
+  border-radius: 4px 5px 3px 5px;
+  border: 1.5px solid var(--line);
+  background-clip: padding-box;
   transition: background 400ms var(--ease);
+}
+
+.cell[style] {
+  border-color: transparent;
+  filter: url(#crayon-fill);
 }
 
 /* 한 시간마다 살짝 띄워서 시간 단위가 보이게 */
@@ -39,12 +46,11 @@
 }
 
 .cell[data-past] {
-  background: color-mix(in srgb, var(--raised) 60%, var(--bg));
+  background: var(--raised);
 }
 
 .cell[data-now] {
-  outline: 1.5px solid var(--accent);
-  outline-offset: 1px;
+  border: 2px solid var(--ink);
 }
 
 @media (max-width: 860px) {

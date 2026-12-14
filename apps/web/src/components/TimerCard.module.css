@@ -15,7 +15,7 @@
 
 .clock {
   font-size: var(--t-3xl);
-  font-weight: 680;
+  font-weight: 560;
   letter-spacing: -0.03em;
   line-height: 1.05;
 }
@@ -47,15 +47,15 @@
   align-items: center;
   gap: 6px;
   font-size: var(--t-xs);
-  color: var(--accent);
+  color: var(--accent-strong);
   font-weight: 600;
 }
 
 .liveDot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--danger);
   animation: blink 1.6s steps(2, start) infinite;
 }
 

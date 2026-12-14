@@ -26,11 +26,12 @@
 }
 
 .track {
-  height: 4px;
+  height: 7px;
   margin-top: 6px;
-  border-radius: 999px;
+  border-radius: 4px 6px 5px 6px;
   background: var(--raised);
   overflow: hidden;
+  filter: url(#crayon-fill);
 }
 
 .track span {

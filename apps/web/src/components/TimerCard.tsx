@@ -74,7 +74,7 @@ export function TimerCard({ date, tasks }: { date: string; tasks: Task[] | undef
       </div>
 
       <div className={styles.body}>
-        <Rungji mood={mood} size={88} />
+        <Rungji mood={mood} size={104} />
         <div className={styles.readout}>
           <p className={`${styles.clock} num`}>
             {session ? formatClock(elapsed) : finished ? formatClock(finished.seconds) : '00:00:00'}

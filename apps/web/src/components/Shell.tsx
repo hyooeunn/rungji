@@ -31,8 +31,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <div className={styles.shell}>
       <aside className={styles.side}>
         <Link href="/" className={styles.brand}>
-          <Rungji mood={session ? 'focus' : 'idle'} size={34} title="룽지" />
-          <span>룽지</span>
+          <Rungji mood={session ? 'focus' : 'idle'} size={40} title="룽지" />
+          <span className="display">룽지</span>
         </Link>
 
         <nav className={styles.nav} aria-label="메뉴">
@@ -40,7 +40,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             const on = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
             return (
               <Link key={item.href} href={item.href} className={styles.navItem} aria-current={on ? 'page' : undefined}>
-                {item.label}
+                <span className={styles.navLabel}>{item.label}</span>
               </Link>
             );
           })}

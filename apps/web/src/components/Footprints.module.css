@@ -15,7 +15,7 @@
 .day {
   width: 14px;
   height: 14px;
-  border-radius: 3px;
+  border-radius: 3px 4px 3px 4px;
   background: var(--raised);
   display: grid;
   place-items: center;
@@ -29,19 +29,28 @@
 }
 
 .day[data-level='1'] {
-  background: color-mix(in srgb, var(--accent) 30%, var(--raised));
+  background: color-mix(in srgb, var(--accent) 35%, var(--surface));
 }
 
 .day[data-level='2'] {
-  background: color-mix(in srgb, var(--accent) 55%, var(--raised));
+  background: color-mix(in srgb, var(--accent) 65%, var(--surface));
 }
 
 .day[data-level='3'] {
-  background: color-mix(in srgb, var(--accent) 80%, var(--raised));
+  background: var(--accent);
 }
 
 .day[data-level='4'] {
-  background: var(--accent);
+  background: color-mix(in srgb, var(--accent) 70%, var(--ink));
+}
+
+.day[data-level='4'] svg {
+  fill: var(--surface);
+  opacity: 0.8;
+}
+
+.map {
+  filter: url(#crayon-fill);
 }
 
 .day[data-future] {
@@ -50,7 +59,7 @@
 }
 
 .day[data-today] {
-  outline: 1.5px solid var(--text);
+  outline: 2px solid var(--ink);
   outline-offset: 1px;
 }
 

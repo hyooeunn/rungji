@@ -1,10 +1,13 @@
 .bar {
   display: flex;
-  gap: 2px;
-  height: 10px;
-  border-radius: 999px;
-  overflow: hidden;
+  gap: 3px;
+  height: 12px;
   margin-bottom: var(--s3);
+  filter: url(#crayon-fill);
+}
+
+.bar span {
+  border-radius: 4px 6px 5px 6px;
 }
 
 .bar span {

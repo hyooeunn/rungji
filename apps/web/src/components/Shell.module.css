@@ -12,17 +12,26 @@
   flex-direction: column;
   gap: var(--s5);
   padding: var(--s5) var(--s3);
-  border-right: 1px solid var(--line);
+}
+
+/* 오른쪽 경계는 크레용으로 그은 세로줄 */
+.side::after {
+  content: '';
+  position: absolute;
+  top: var(--s4);
+  bottom: var(--s4);
+  right: 0;
+  border-right: 2px solid var(--ink);
+  filter: url(#crayon-line);
+  opacity: 0.85;
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: var(--s2);
-  padding: 0 var(--s2);
-  font-size: var(--t-xl);
-  font-weight: 760;
-  letter-spacing: -0.02em;
+  padding: 0 var(--s1);
+  font-size: 24px;
 }
 
 .nav {
@@ -32,21 +41,40 @@
 }
 
 .navItem {
-  padding: var(--s2) var(--s3);
-  border-radius: var(--r-control);
+  padding: 7px var(--s3);
   color: var(--text-muted);
   font-weight: 550;
+  font-size: var(--t-lg);
 }
 
 .navItem:hover {
   color: var(--text);
-  background: var(--surface);
 }
 
+.navLabel {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+}
+
+/* 지금 보는 메뉴는 형광펜처럼 크레용으로 칠한다 */
 .navItem[aria-current='page'] {
   color: var(--text);
-  background: var(--surface);
-  box-shadow: inset 2px 0 0 var(--accent);
+  font-weight: 700;
+}
+
+.navItem[aria-current='page'] .navLabel::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -7px;
+  right: -9px;
+  top: 38%;
+  height: 66%;
+  background: var(--accent);
+  border-radius: 4px 9px 5px 8px;
+  transform: rotate(-1.5deg);
+  filter: url(#crayon-fill);
 }
 
 .sideFoot {
@@ -61,7 +89,7 @@
   align-items: center;
   gap: var(--s2);
   padding: var(--s2) var(--s3);
-  border: 1px solid var(--line);
+  border: 1.5px dashed var(--line-strong);
   border-radius: var(--r-control);
   font-size: var(--t-sm);
 }
@@ -100,7 +128,7 @@
     overflow-x: auto;
   }
 
-  .brand span {
+  .brand :global(.display) {
     display: none;
   }
 
@@ -112,8 +140,13 @@
     white-space: nowrap;
   }
 
-  .navItem[aria-current='page'] {
-    box-shadow: inset 0 -2px 0 var(--accent);
+  .side::after {
+    top: auto;
+    bottom: 0;
+    left: var(--s3);
+    right: var(--s3);
+    border-right: 0;
+    border-bottom: 2px solid var(--ink);
   }
 
   .sideFoot {
