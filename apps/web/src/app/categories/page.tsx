@@ -3,6 +3,7 @@
 import { categoryColors, type Category, type CategoryColor } from '@rungji/shared';
 import { useState, type FormEvent } from 'react';
 import { api } from '@/lib/api';
+import { Select } from '@/components/Select';
 import { COLOR_LABEL, colorVar } from '@/lib/category';
 import { refreshMatcher, useCategories, useSWRConfig } from '@/lib/hooks';
 import styles from './page.module.css';
@@ -95,21 +96,14 @@ function CategoryRow({
         />
       </div>
       <ColorPicker value={c.color} onChange={(color) => onUpdate({ color })} />
-      <select
-        className="input"
+      <Select
         value={c.parentId ?? ''}
         disabled={hasChildren}
         title={hasChildren ? '단원이 있는 과목은 다른 과목 아래로 옮길 수 없어요' : undefined}
-        onChange={(e) => onUpdate({ parentId: e.target.value || null })}
-        aria-label="상위 과목"
-      >
-        <option value="">없음</option>
-        {parents.map((p) => (
-          <option key={p.id} value={p.id}>
-            {p.name}
-          </option>
-        ))}
-      </select>
+        onChange={(v) => onUpdate({ parentId: v || null })}
+        ariaLabel="상위 과목"
+        options={[{ value: '', label: '없음' }, ...parents.map((p) => ({ value: p.id, label: p.name, color: colorVar(p.color) }))]}
+      />
       <label className={styles.goal}>
         <input
           className="input num"
@@ -183,14 +177,15 @@ function AddCategory({
         aria-label="새 과목 이름"
       />
       <ColorPicker value={color} onChange={setColor} />
-      <select className="input" value={parentId} onChange={(e) => setParentId(e.target.value)} aria-label="상위 과목">
-        <option value="">상위 과목 없음</option>
-        {parents.map((p) => (
-          <option key={p.id} value={p.id}>
-            {p.name}의 단원
-          </option>
-        ))}
-      </select>
+      <Select
+        value={parentId}
+        onChange={setParentId}
+        ariaLabel="상위 과목"
+        options={[
+          { value: '', label: '상위 과목 없음' },
+          ...parents.map((p) => ({ value: p.id, label: `${p.name}의 단원`, color: colorVar(p.color) })),
+        ]}
+      />
       <button type="submit" className="btn btn-primary" disabled={!name.trim()}>
         과목 추가
       </button>

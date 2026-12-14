@@ -3,9 +3,10 @@
 import { formatClock, formatDuration, type StudySession, type Task } from '@rungji/shared';
 import { useState } from 'react';
 import { api } from '@/lib/api';
-import { categoryLookup } from '@/lib/category';
+import { categoryLookup, colorVar } from '@/lib/category';
 import { refreshMatcher, useActiveSession, useCategories, useNow, useSWRConfig } from '@/lib/hooks';
 import { PhotoUpload } from './PhotoUpload';
+import { Select } from './Select';
 import { Rungji } from './Rungji';
 import { RUNGJI_LINES, type RungjiMood } from './rungji-lines';
 import styles from './TimerCard.module.css';
@@ -104,19 +105,16 @@ export function TimerCard({ date, tasks }: { date: string; tasks: Task[] | undef
           </button>
         ) : (
           <>
-            <select
-              className="input"
+            <Select
+              className={styles.pick}
               value={categoryId}
-              onChange={(e) => setCategoryId(e.target.value)}
-              aria-label="과목"
-            >
-              <option value="">과목 없이</option>
-              {categories?.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
+              onChange={setCategoryId}
+              ariaLabel="과목"
+              options={[
+                { value: '', label: '과목 없이' },
+                ...(categories ?? []).map((c) => ({ value: c.id, label: c.name, color: colorVar(c.color) })),
+              ]}
+            />
             <button type="button" className="btn btn-primary" onClick={start} disabled={busy}>
               시작하기
             </button>

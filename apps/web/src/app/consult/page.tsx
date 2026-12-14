@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { PlanSheet, type SheetRow } from '@/components/PlanSheet';
 import { Rungji, type RungjiMood } from '@/components/Rungji';
+import { Select } from '@/components/Select';
 import { api } from '@/lib/api';
 import { shortDate } from '@/lib/date';
 import { refreshMatcher, useAiStatus, useCategories, useSWRConfig, useToday } from '@/lib/hooks';
@@ -202,15 +203,17 @@ export default function ConsultPage() {
             <span>시작일</span>
             <input className="input num" type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
           </label>
-          <label>
+          <label className={styles.daysField}>
             <span>기간</span>
-            <select className="input" value={days} onChange={(e) => setDays(Number(e.target.value))}>
-              {[3, 7, 14, 21, 28].map((d) => (
-                <option key={d} value={d}>
-                  {d}일 ({shortDate(addDays(startDate, d - 1))}까지)
-                </option>
-              ))}
-            </select>
+            <Select
+              value={days}
+              onChange={setDays}
+              ariaLabel="기간"
+              options={[3, 7, 14, 21, 28].map((d) => ({
+                value: d,
+                label: `${d}일 (${shortDate(addDays(startDate, d - 1))}까지)`,
+              }))}
+            />
           </label>
           <button
             type="button"

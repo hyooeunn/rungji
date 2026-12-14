@@ -4,8 +4,11 @@ import type { Category, Task } from '@rungji/shared';
 import Link from 'next/link';
 import { useState, type FormEvent } from 'react';
 import { api } from '@/lib/api';
-import { categoryLookup } from '@/lib/category';
+import { categoryLookup, colorVar } from '@/lib/category';
 import { refreshMatcher, useActiveSession, useSWRConfig } from '@/lib/hooks';
+import { MinutesInput } from './MinutesInput';
+import { Select } from './Select';
+import { TimeInput } from './TimeInput';
 import styles from './TaskList.module.css';
 
 export function TaskList({
@@ -129,7 +132,7 @@ function AddTask({
 }) {
   const [title, setTitle] = useState('');
   const [categoryId, setCategoryId] = useState('');
-  const [startTime, setStartTime] = useState('');
+  const [startTime, setStartTime] = useState<string | null>(null);
   const [minutes, setMinutes] = useState(60);
   const [error, setError] = useState<string | null>(null);
 
@@ -144,7 +147,7 @@ function AddTask({
           title,
           date,
           categoryId: categoryId || null,
-          startTime: startTime || null,
+          startTime,
           estimatedMinutes: minutes,
         },
       });
@@ -164,31 +167,17 @@ function AddTask({
         onChange={(e) => setTitle(e.target.value)}
         aria-label="할 일"
       />
-      <select className="input" value={categoryId} onChange={(e) => setCategoryId(e.target.value)} aria-label="과목">
-        <option value="">과목</option>
-        {categories?.map((c) => (
-          <option key={c.id} value={c.id}>
-            {c.name}
-          </option>
-        ))}
-      </select>
-      <input
-        className="input num"
-        type="time"
-        value={startTime}
-        onChange={(e) => setStartTime(e.target.value)}
-        aria-label="시작 시각"
+      <Select
+        value={categoryId}
+        onChange={setCategoryId}
+        ariaLabel="과목"
+        options={[
+          { value: '', label: '과목 없음' },
+          ...(categories ?? []).map((c) => ({ value: c.id, label: c.name, color: colorVar(c.color) })),
+        ]}
       />
-      <input
-        className={`input num ${styles.minInput}`}
-        type="number"
-        min={5}
-        max={720}
-        step={5}
-        value={minutes}
-        onChange={(e) => setMinutes(Number(e.target.value))}
-        aria-label="예상 시간(분)"
-      />
+      <TimeInput value={startTime} onCommit={setStartTime} className="input" />
+      <MinutesInput value={minutes} onChange={setMinutes} />
       <button type="submit" className="btn" disabled={!title.trim()}>
         추가
       </button>

@@ -36,9 +36,10 @@
   margin-top: var(--s4);
 }
 
-.controls select {
+.pick {
   flex: 1;
   min-width: 120px;
+  width: auto;
 }
 
 .live {

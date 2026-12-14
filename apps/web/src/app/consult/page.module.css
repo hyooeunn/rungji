@@ -143,6 +143,10 @@
   color: var(--text-muted);
 }
 
+.daysField {
+  min-width: 200px;
+}
+
 .summary {
   margin-bottom: var(--s3);
   padding-left: var(--s3);

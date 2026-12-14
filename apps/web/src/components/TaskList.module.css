@@ -110,7 +110,7 @@
 
 .add {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 96px 104px 72px auto;
+  grid-template-columns: minmax(0, 1fr) 128px 92px 84px auto;
   gap: var(--s2);
   margin-top: var(--s3);
   padding-top: var(--s3);
@@ -119,10 +119,6 @@
 
 .add :global(.error-text) {
   grid-column: 1 / -1;
-}
-
-.minInput {
-  width: 100%;
 }
 
 @media (max-width: 860px) {
