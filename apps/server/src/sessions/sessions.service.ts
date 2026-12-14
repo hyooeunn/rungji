@@ -6,6 +6,7 @@ import {
   UNCATEGORIZED,
   type DayStats,
   type HeatmapDay,
+  type RangeSummary,
   type StartSessionInput,
   type StudySession,
 } from '@rungji/shared';
@@ -146,6 +147,23 @@ export class SessionsService {
         .sort((a, b) => b.seconds - a.seconds),
       cells,
     };
+  }
+
+  /** from~to(포함) 동안 과목별로 공부한 시간 — 주간 목표 확인용 */
+  async summary(userId: string, from: string, to: string): Promise<RangeSummary> {
+    const start = startOfDateKey(from).getTime();
+    const end = startOfDateKey(addDays(to, 1)).getTime();
+    const rows = await this.overlapping(userId, new Date(start), new Date(end));
+    const now = Date.now();
+    const byCategory = new Map<string | null, number>();
+    for (const r of rows) {
+      const ms = Math.min(r.endedAt?.getTime() ?? now, end) - Math.max(r.startedAt.getTime(), start);
+      if (ms > 0) byCategory.set(r.categoryId, (byCategory.get(r.categoryId) ?? 0) + ms);
+    }
+    const list = [...byCategory.entries()]
+      .map(([categoryId, ms]) => ({ categoryId, seconds: Math.floor(ms / 1000) }))
+      .sort((a, b) => b.seconds - a.seconds);
+    return { from, to, totalSeconds: list.reduce((a, b) => a + b.seconds, 0), byCategory: list };
   }
 
   /** from~to(포함) 날짜별 공부 시간 — 잔디(발자국) 지도용 */

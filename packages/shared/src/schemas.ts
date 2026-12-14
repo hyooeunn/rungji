@@ -98,6 +98,13 @@ export interface DayStats {
   cells: (string | null)[];
 }
 
+export interface RangeSummary {
+  from: string;
+  to: string;
+  totalSeconds: number;
+  byCategory: { categoryId: string | null; seconds: number }[];
+}
+
 export interface HeatmapDay {
   date: string;
   seconds: number;

@@ -35,6 +35,15 @@ export class SessionsController {
     return this.sessions.dayStats(userId, parseDateParam(date));
   }
 
+  /** GET /sessions/summary?from=2026-12-14&to=2026-12-20 */
+  @Get('summary')
+  summary(@UserId() userId: string, @Query('from') from: string, @Query('to') to: string) {
+    const f = parseDateParam(from, 'from');
+    const t = parseDateParam(to, 'to');
+    if (f > t || addDays(f, 366) < t) throw new BadRequestException('기간은 1년 이내로 지정해 주세요');
+    return this.sessions.summary(userId, f, t);
+  }
+
   /** GET /sessions/heatmap?from=2026-09-01&to=2026-12-14 (최대 1년) */
   @Get('heatmap')
   heatmap(@UserId() userId: string, @Query('from') from: string, @Query('to') to: string) {
