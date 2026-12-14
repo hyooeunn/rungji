@@ -1,0 +1,65 @@
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.body {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+}
+
+.readout {
+  min-width: 0;
+}
+
+.clock {
+  font-size: var(--t-3xl);
+  font-weight: 680;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-top: var(--s1);
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s4);
+}
+
+.controls select {
+  flex: 1;
+  min-width: 120px;
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--t-xs);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.liveDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: blink 1.6s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    opacity: 0.25;
+  }
+}

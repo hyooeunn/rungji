@@ -1,0 +1,144 @@
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 22px 44px 8px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 42px;
+  border-top: 1px solid var(--line);
+}
+
+.row:first-child {
+  border-top: 0;
+}
+
+.row[data-done] .title {
+  color: var(--text-faint);
+  text-decoration: line-through;
+  text-decoration-color: var(--line-strong);
+}
+
+.check {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1.5px solid var(--line-strong);
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.check svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--accent-ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.check[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.check[aria-pressed='true'] svg {
+  opacity: 1;
+}
+
+.time {
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+}
+
+.title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.minutes {
+  font-size: var(--t-sm);
+  color: var(--text-muted);
+}
+
+.minutes[data-over] {
+  color: var(--danger);
+}
+
+.actions {
+  display: flex;
+  gap: 2px;
+  opacity: 0.55;
+}
+
+.row:hover .actions,
+.row:focus-within .actions {
+  opacity: 1;
+}
+
+.running {
+  font-size: var(--t-xs);
+  color: var(--accent);
+  font-weight: 600;
+  padding: 0 var(--s2);
+}
+
+.empty {
+  padding: var(--s3) 0 var(--s4);
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+}
+
+.link {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px 104px 72px auto;
+  gap: var(--s2);
+  margin-top: var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+}
+
+.add .error-text {
+  grid-column: 1 / -1;
+}
+
+.minInput {
+  width: 100%;
+}
+
+@media (max-width: 860px) {
+  .row {
+    grid-template-columns: 22px 40px 8px minmax(0, 1fr) auto;
+  }
+
+  .actions {
+    display: none;
+  }
+
+  .add {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .add > input:first-child {
+    grid-column: 1 / -1;
+  }
+}
