@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { AiModule } from './ai/ai.module.js';
 import { CategoriesModule } from './categories/categories.module.js';
 import { DbModule } from './db/db.module.js';
 import { PhotosModule } from './photos/photos.module.js';
@@ -14,6 +15,7 @@ import { TasksModule } from './tasks/tasks.module.js';
     SessionsModule,
     PhotosModule,
     ReflectionsModule,
+    AiModule,
   ],
 })
 export class AppModule {}
