@@ -23,17 +23,20 @@
 
 알림은 브라우저 알림으로 할 일 10분 전, 밤 10시 회고, 타이머를 3시간 넘게 켜 뒀을 때 와요. (탭이 열려 있을 때)
 
-### 누룽지 표정
+### 누룽지
 
-| 표정 | 언제 |
-|---|---|
-| 기본 | 대시보드 |
-| 집중 (실눈, 접힌 귀 까딱) | 타이머 측정 중 |
-| 폴짝 (혀 내밀기) | 공부를 마쳤을 때, 계획을 캘린더에 넣었을 때 |
-| 갸웃 | AI가 생각하는 중 |
-| 윙크 | 인증 사진을 올렸을 때, 회고를 저장했을 때 |
-| 하품 | 회고 화면 |
-| 손 흔들기 | 인사 |
+효은 님이 크레용으로 직접 그린 그림이에요. 화면 전체도 이 그림에 맞춰 하얀 종이 위에 크레용으로 끄적인 느낌이에요.
+지금은 그림이 하나라서, 상황은 몸짓과 머리 옆에 끄적인 표시로 보여 줘요.
+
+| 상황 | 몸짓·표시 | 언제 |
+|---|---|---|
+| 기본 | — | 대시보드 |
+| 집중 | 숨 쉬듯 살짝, 머리 위 끄적임 | 타이머 측정 중 |
+| 해냈다 | 폴짝, 반짝 | 공부를 마쳤을 때, 계획을 캘린더에 넣었을 때 |
+| 생각 중 | 갸웃, 물음표 | AI가 생각하는 중 |
+| 졸림 | 꾸벅, Zz | 회고 화면 |
+| 인증 | 폴짝, 하트 | 인증 사진을 올렸을 때, 회고를 저장했을 때 |
+| 인사 | 좌우로 흔들기 | 인사 |
 
 ## 실행
 
@@ -66,7 +69,7 @@ pnpm dev          # web http://localhost:3000 · server http://localhost:4000
 ## 기술 스택
 
 - **pnpm 모노레포** — 웹·서버가 `packages/shared`의 zod 스키마와 타입을 같이 씀
-- **웹** — Next.js 16 (App Router) + React 19, SWR, CSS Modules, Pretendard
+- **웹** — Next.js 16 (App Router) + React 19, SWR, CSS Modules, Pretendard + 고운돋움(제목)
 - **서버** — NestJS 12 + Drizzle ORM + PostgreSQL
 - **AI** — xAI Grok (OpenAI 호환 API). 상담은 빠른 모델, 계획 생성은 추론 모델.
   계획은 `response_format: json_schema`로 받고 zod로 한 번 더 검증
@@ -79,14 +82,15 @@ apps/
 ├─ web/src/
 │  ├─ app/                 # 화면: 오늘, consult, plan, calendar, reflection, categories
 │  ├─ components/
-│  │  ├─ Rungji.tsx        # 🐕 마스코트 누룽지 SVG (표정 7가지)
+│  │  ├─ Rungji.tsx        # 🐕 마스코트 누룽지 (그림 + 상황별 몸짓)
+│  │  ├─ CrayonFilters.tsx # 🖍️ 크레용 테두리·결 필터
 │  │  ├─ DayGrid.tsx       # 오늘의 칸 — 10분 × 144칸
 │  │  ├─ PlanSheet.tsx     # 스프레드시트처럼 고치는 계획 표
 │  │  ├─ TimerCard.tsx     # 공부 타이머 + 인증 사진
 │  │  ├─ Footprints.tsx    # 1년치 발자국 지도
 │  │  └─ Reminders.tsx     # 브라우저 알림
 │  ├─ lib/                 # API 클라이언트, SWR 훅, 날짜·과목 도우미
-│  └─ styles/tokens.css    # 🎨 디자인 토큰 (따뜻한 블랙 + 누룽지 캐러멜)
+│  └─ styles/tokens.css    # 🎨 디자인 토큰 (하얀 종이 + 크레용)
 └─ server/
    ├─ src/
    │  ├─ db/               # Drizzle 스키마, 시드
