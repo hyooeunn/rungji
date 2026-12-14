@@ -1,49 +1,83 @@
 .root {
-  display: block;
+  position: relative;
+  display: inline-block;
   flex: none;
-  overflow: visible;
 }
 
-.head {
-  transform-origin: 60px 100px;
+.body {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 50% 90%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* 끄적인 표시 — 머리 오른쪽 위 */
+.mark {
+  position: absolute;
+  top: -6%;
+  right: -10%;
+  width: 34%;
+  height: 34%;
+  overflow: visible;
+  filter: url(#crayon-line);
+  pointer-events: none;
+}
+
+.markTop {
+  top: -14%;
+  right: 30%;
+  height: 22%;
+}
+
+.markLeft {
+  top: 10%;
+  right: auto;
+  left: -16%;
+}
+
+/* ── 상황별 몸짓 ── */
+
+/* 집중: 숨 쉬듯 살짝 */
+.focus .body {
+  animation: breathe 3.2s ease-in-out infinite;
+}
+
+/* 해냈을 때: 한 번 폴짝 */
+.happy .body,
+.wink .body {
+  animation: hop 560ms var(--ease) 1;
+}
+
+/* 생각 중: 고개 갸웃 */
+.thinking .body {
+  transform: rotate(-7deg);
   transition: transform 300ms var(--ease);
 }
 
-.flop {
-  transform-origin: 72px 34px;
+/* 졸릴 때: 천천히 꾸벅 */
+.sleepy .body {
+  animation: nod 4s ease-in-out infinite;
 }
 
-/* 갸웃 */
-.thinking .head {
-  transform: rotate(-9deg);
+.zz {
+  animation: drift 3s ease-in-out infinite;
 }
 
-/* 집중하는 동안 접힌 귀만 가끔 까딱 */
-.focus .flop {
-  animation: twitch 6s var(--ease) infinite;
+/* 인사: 꼬리 흔들듯 좌우로 */
+.wave .body {
+  animation: wiggle 900ms ease-in-out 2;
 }
 
-/* 해냈을 때 한 번 폴짝 */
-.happy .head {
-  animation: hop 520ms var(--ease) 1;
-}
-
-.paw {
-  transform-origin: 96px 107px;
-  animation: wave 1.4s var(--ease) 2;
-}
-
-@keyframes twitch {
+@keyframes breathe {
   0%,
-  88%,
   100% {
-    transform: rotate(0);
+    transform: scale(1);
   }
-  92% {
-    transform: rotate(-12deg);
-  }
-  96% {
-    transform: rotate(4deg);
+  50% {
+    transform: scale(1.025, 0.985);
   }
 }
 
@@ -53,19 +87,44 @@
     transform: translateY(0);
   }
   40% {
-    transform: translateY(-7px);
+    transform: translateY(-9%) rotate(-3deg);
+  }
+  70% {
+    transform: translateY(0) scale(1.03, 0.97);
   }
 }
 
-@keyframes wave {
+@keyframes nod {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(4deg) translateY(2%);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-12%);
+    opacity: 0.6;
+  }
+}
+
+@keyframes wiggle {
   0%,
   100% {
     transform: rotate(0);
   }
   25% {
-    transform: rotate(-16deg);
+    transform: rotate(-6deg);
   }
-  60% {
-    transform: rotate(10deg);
+  75% {
+    transform: rotate(6deg);
   }
 }

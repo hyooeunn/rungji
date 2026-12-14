@@ -45,7 +45,7 @@ export function Reminders() {
     const notify = (key: string, title: string, body: string) => {
       if (sent.current.has(key)) return;
       sent.current.add(key);
-      new Notification(title, { body, tag: key, icon: '/icon.svg' });
+      new Notification(title, { body, tag: key, icon: '/rungji/nurungji.png' });
     };
 
     const check = () => {
