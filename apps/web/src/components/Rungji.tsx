@@ -101,8 +101,8 @@ export function Rungji({
           {/* 주둥이·이마 무늬 — 가장자리를 번지게 해서 털처럼 */}
           <path d={BLAZE} fill="var(--rj-cream)" filter={ref('soft')} />
           {/* 눈썹 점 */}
-          <circle cx="40" cy="56.5" r="3" fill="var(--rj-cream)" filter={small ? undefined : ref('soft')} />
-          <circle cx="80" cy="56.5" r="3" fill="var(--rj-cream)" filter={small ? undefined : ref('soft')} />
+          <circle cx="41" cy="55" r="3" fill="var(--rj-cream)" filter={small ? undefined : ref('soft')} />
+          <circle cx="79" cy="55" r="3" fill="var(--rj-cream)" filter={small ? undefined : ref('soft')} />
           {/* 접힌 귀가 머리에 드리우는 그림자 */}
           <ellipse cx="96" cy="54" rx="9" ry="10" fill="var(--rj-fur-edge)" opacity="0.55" filter={ref('blur')} />
           {!small && <rect x="0" y="0" width="120" height="120" filter={ref('fur')} />}
@@ -143,18 +143,18 @@ export function Rungji({
   );
 }
 
-const EYE_L = 41;
-const EYE_R = 79;
-const EYE_Y = 65.5;
+const EYE_L = 42;
+const EYE_R = 78;
+const EYE_Y = 65;
 
 function Eyes({ mood }: { mood: RungjiMood }) {
   const ink = 'var(--rj-ink)';
   // 웃는 눈 ^ ^
   const smile = (cx: number) => (
     <path
-      d={`M${cx - 4} ${EYE_Y + 1.2} Q${cx} ${EYE_Y - 3.6} ${cx + 4} ${EYE_Y + 1.2}`}
+      d={`M${cx - 5} ${EYE_Y + 1.5} Q${cx} ${EYE_Y - 4.5} ${cx + 5} ${EYE_Y + 1.5}`}
       stroke={ink}
-      strokeWidth="2.6"
+      strokeWidth="2.8"
       fill="none"
       strokeLinecap="round"
     />
@@ -162,22 +162,29 @@ function Eyes({ mood }: { mood: RungjiMood }) {
   // 감은 눈
   const closed = (cx: number) => (
     <path
-      d={`M${cx - 4} ${EYE_Y - 0.6} Q${cx} ${EYE_Y + 3} ${cx + 4} ${EYE_Y - 0.6}`}
+      d={`M${cx - 5} ${EYE_Y - 0.8} Q${cx} ${EYE_Y + 3.8} ${cx + 5} ${EYE_Y - 0.8}`}
       stroke={ink}
-      strokeWidth="2.4"
+      strokeWidth="2.6"
       fill="none"
       strokeLinecap="round"
     />
   );
-  // 집중해서 꾹 감은 눈 —
+  // 집중해서 꾹 감은 눈
   const narrow = (cx: number) => (
-    <path d={`M${cx - 3.6} ${EYE_Y} H${cx + 3.6}`} stroke={ink} strokeWidth="2.6" fill="none" strokeLinecap="round" />
+    <path
+      d={`M${cx - 4.6} ${EYE_Y + 0.6} Q${cx} ${EYE_Y - 1.4} ${cx + 4.6} ${EYE_Y + 0.6}`}
+      stroke={ink}
+      strokeWidth="2.8"
+      fill="none"
+      strokeLinecap="round"
+    />
   );
-  // 작고 까만 구슬 눈
+  // 동글동글한 구슬 눈 — 큰 반짝임 하나, 작은 반짝임 하나
   const bead = (cx: number, dx = 0, dy = 0) => (
     <g>
-      <circle cx={cx + dx} cy={EYE_Y + dy} r="4.1" fill={ink} />
-      <circle cx={cx + dx + 1.4} cy={EYE_Y + dy - 1.5} r="1.35" fill="var(--rj-cream)" />
+      <ellipse cx={cx + dx} cy={EYE_Y + dy} rx="5.6" ry="6.1" fill={ink} />
+      <circle cx={cx + dx + 1.9} cy={EYE_Y + dy - 2.2} r="2.1" fill="var(--rj-cream)" />
+      <circle cx={cx + dx - 2} cy={EYE_Y + dy + 2.4} r="0.95" fill="var(--rj-cream)" opacity="0.8" />
     </g>
   );
 
