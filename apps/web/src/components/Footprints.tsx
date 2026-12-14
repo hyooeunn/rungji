@@ -38,7 +38,7 @@ export function Footprints({ today }: { today: string }) {
           발자국
         </h2>
         <span className="panel-sub num">
-          {streak > 0 ? `${streak}일째 이어 걷는 중` : '오늘 첫 발자국을 찍어 볼까요?'}, 1년 동안 {studiedDays}일
+          {streak > 0 ? `${streak}일째 이어 걷는 중, 1년 동안 ${studiedDays}일` : `1년 동안 ${studiedDays}일 걸었어요`}
         </span>
       </div>
       <div className={styles.map}>
