@@ -44,6 +44,9 @@ DB 스키마를 바꾸면 `pnpm --filter @rungji/server db:generate`로 마이�
 하얀 종이 위에 크레용으로 끄적인 느낌. 기준은 효은 님이 그린 누룽지 그림이다.
 
 - 색은 `apps/web/src/styles/tokens.css`의 변수만 쓴다. 새 색을 직접 하드코딩하지 않는다.
+- 라이트·다크 두 테마를 지원한다. 다크 값은 `tokens.css`의 `:root[data-theme='dark']`에 있다. 새 색 변수를 만들면 두 테마 값을 모두 넣는다.
+  테마는 `lib/theme.ts`의 `themeBootScript`가 첫 화면 전에 `<html data-theme>`에 붙이고, 사이드 메뉴의 `ThemeToggle`로 바꾼다.
+  다크에서 누룽지 그림은 `--sticker` 흰 테두리로 스티커처럼 보인다.
 - 바탕은 거의 흰 종이(`--bg`). 칙칙한 아이보리, 보라·파랑 그라데이션, 빛 번짐(glow), 유리 효과 금지.
 - 판(`.panel`)·버튼(`.btn`)·`.crayon`에는 크레용 테두리가 자동으로 그려진다 (`CrayonFilters`의 `#crayon-line`).
   색칠한 면(과목 칸, 막대)에는 `filter: url(#crayon-fill)`로 크레용 결을 준다. 입력 칸은 연필 선처럼 옅게 둔다.
