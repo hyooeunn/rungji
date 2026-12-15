@@ -4,6 +4,7 @@ import '@fontsource/gowun-dodum/korean-400.css';
 import '@fontsource/gowun-dodum/latin-400.css';
 import { CrayonFilters } from '@/components/CrayonFilters';
 import { Shell } from '@/components/Shell';
+import { themeBootScript } from '@/lib/theme';
 import './globals.css';
 
 const pretendard = localFont({
@@ -19,12 +20,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#fffefb',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fffefb' },
+    { media: '(prefers-color-scheme: dark)', color: '#1a1613' },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko" className={pretendard.variable}>
+    // 테마는 첫 화면 전에 스크립트가 data-theme으로 붙이므로 서버 HTML과 달라도 괜찮다
+    <html lang="ko" className={pretendard.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+      </head>
       <body>
         <CrayonFilters />
         <Shell>{children}</Shell>

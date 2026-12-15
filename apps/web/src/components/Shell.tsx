@@ -7,6 +7,7 @@ import { categoryLookup } from '@/lib/category';
 import { useActiveSession, useCategories, useNow } from '@/lib/hooks';
 import { Reminders } from './Reminders';
 import { Rungji } from './Rungji';
+import { ThemeToggle } from './ThemeToggle';
 import styles from './Shell.module.css';
 
 const NAV = [
@@ -55,6 +56,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             </Link>
           )}
           <Reminders />
+          <ThemeToggle />
         </div>
       </aside>
 
