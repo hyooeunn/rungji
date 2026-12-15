@@ -65,5 +65,52 @@
   /* 제목·큰 숫자는 손맛이 있는 고운돋움, 본문은 Pretendard */
   --font-display: 'Gowun Dodum', var(--font-pretendard), sans-serif;
 
+  /* 형광펜·그림자 */
+  --highlight: var(--accent);
+  --shadow: color-mix(in srgb, var(--ink) 12%, transparent);
+  /* 누룽지 그림 둘레 — 라이트에서는 없음, 다크에서는 스티커처럼 흰 테두리 */
+  --sticker: transparent;
+
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/*
+ * 다크 모드 — 따뜻한 칠판 위에 크림색 크레용.
+ * <html data-theme="dark">일 때 적용된다 (ThemeScript가 저장된 설정·시스템 설정을 보고 붙인다).
+ */
+:root[data-theme='dark'] {
+  --bg: #1a1613;
+  --surface: #221d19;
+  --raised: #2c2621;
+  --line: #3a322c;
+  --line-strong: #564b42;
+
+  /* 크레용 선은 크림색 */
+  --ink: #f1e6d6;
+
+  --text: #f1e6d6;
+  --text-muted: #b4a799;
+  --text-faint: #7f7368;
+
+  --accent: #efb36d;
+  --accent-strong: #f6c88f;
+  --accent-ink: #2a2420;
+  --accent-soft: #3b2f24;
+  --blush: #e9a5a3;
+
+  --danger: #f08a7e;
+  --ok: #a3c785;
+
+  --cat-caramel: #e9a964;
+  --cat-mugwort: #96b87a;
+  --cat-sky: #84b3d8;
+  --cat-redbean: #e39290;
+  --cat-butter: #e6c766;
+  --cat-plum: #b597cb;
+  --cat-stone: #a99f95;
+  --cat-none: #4b423b;
+
+  --highlight: color-mix(in srgb, var(--accent) 42%, transparent);
+  --shadow: rgb(0 0 0 / 0.4);
+  --sticker: #fbf3e6;
 }

@@ -83,7 +83,7 @@
   background: var(--surface);
   border: 2px solid var(--ink);
   border-radius: var(--r-control);
-  box-shadow: 3px 4px 0 color-mix(in srgb, var(--ink) 12%, transparent);
+  box-shadow: 3px 4px 0 var(--shadow);
   outline: none;
   font-size: var(--t-sm);
   animation: drop 120ms var(--ease);
